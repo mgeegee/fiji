@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gause Family — Fiji '26 Itinerary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Yeseva+One&family=Caveat:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --cream: #FBF1DA; --paper: #FFFCF0; --teal: #0A4D5F; --teal-deep: #073644;
+    --coral: #E5673C; --coral-deep: #C44A1F; --gold: #D4A746; --palm: #2D5A3D;
+    --pink: #F2B5A7; --ink: #1A2E33;
+    --shadow: rgba(7, 54, 68, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--cream); color: var(--ink); padding: 24px;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(229, 103, 60, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(45, 90, 61, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(212, 167, 70, 0.10) 0%, transparent 35%);
+  }
+  .postcard {
+    max-width: 1100px; margin: 0 auto; background: var(--paper);
+    border: 2px solid var(--teal);
+    box-shadow: 0 1px 0 var(--paper), 0 4px 0 var(--teal), 0 8px 24px var(--shadow);
+    padding: 36px 40px 28px; position: relative; overflow: hidden;
+  }
+  .stamp {
+    position: absolute; width: 80px; height: 90px;
+    border: 2px dashed var(--coral); background: rgba(229, 103, 60, 0.06);
+    transform: rotate(-8deg); top: 22px; right: 28px;
+    font-family: 'Yeseva One', serif; color: var(--coral-deep);
+    font-size: 10px; text-align: center; padding-top: 14px;
+    line-height: 1.2; letter-spacing: 1px;
+  }
+  .stamp-big { font-size: 26px; display: block; margin: 4px 0; font-family: 'Yeseva One', serif; }
+  .header { text-align: center; border-bottom: 3px double var(--teal); padding-bottom: 20px; margin-bottom: 24px; position: relative; }
+  .eyebrow { font-family: 'Caveat', cursive; color: var(--coral); font-size: 28px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .title { font-family: 'Yeseva One', serif; font-size: 78px; color: var(--teal-deep); line-height: 0.95; letter-spacing: -1px; margin: 4px 0; text-shadow: 3px 3px 0 var(--gold); }
+  .subtitle { font-family: 'Crimson Pro', serif; font-style: italic; font-size: 18px; color: var(--palm); margin-top: 10px; letter-spacing: 0.5px; }
+  .dates { display: inline-block; margin-top: 12px; padding: 6px 18px; border: 1.5px solid var(--teal); border-radius: 999px; background: var(--paper); font-family: 'Yeseva One', serif; font-size: 14px; color: var(--teal-deep); letter-spacing: 2px; }
+
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .day { background: var(--paper); border: 1.5px solid var(--teal); border-radius: 4px; padding: 14px 16px; position: relative; transition: transform 0.2s ease; }
+  .day:hover { transform: translateY(-2px); }
+  .day-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dotted var(--teal); padding-bottom: 6px; margin-bottom: 8px; }
+  .day-num { font-family: 'Caveat', cursive; color: var(--coral); font-size: 18px; font-weight: 700; }
+  .date { font-family: 'Yeseva One', serif; color: var(--teal-deep); font-size: 13px; letter-spacing: 1px; }
+  .day-title { font-family: 'Yeseva One', serif; color: var(--teal-deep); font-size: 19px; line-height: 1.15; margin-bottom: 6px; }
+  .day-emoji { font-size: 22px; margin-right: 4px; }
+  .day-body { font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .day-body p { margin-bottom: 3px; }
+  .tag { display: inline-block; font-family: 'Caveat', cursive; font-size: 16px; font-weight: 700; padding: 1px 10px; border-radius: 999px; margin-top: 6px; letter-spacing: 0.3px; }
+  .tag-booked { background: var(--coral); color: var(--paper); }
+  .tag-taxhawk { background: var(--palm); color: var(--paper); }
+  .tag-family { background: var(--gold); color: var(--teal-deep); }
+  .tag-chill { background: var(--pink); color: var(--coral-deep); }
+
+  .day--travel { background: linear-gradient(135deg, var(--paper) 0%, rgba(212, 167, 70, 0.12) 100%); }
+  .day--bula { background: linear-gradient(135deg, rgba(229, 103, 60, 0.08) 0%, rgba(212, 167, 70, 0.10) 100%); border-color: var(--coral); }
+  .day--bula .day-title, .day--bula .date { color: var(--coral-deep); }
+  .day--vinaka { background: linear-gradient(135deg, rgba(45, 90, 61, 0.08) 0%, var(--paper) 100%); border-color: var(--palm); }
+
+  .footer { margin-top: 22px; padding-top: 16px; border-top: 3px double var(--teal); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; align-items: start; }
+  .footer-block h4 { font-family: 'Yeseva One', serif; color: var(--coral-deep); font-size: 13px; letter-spacing: 1.5px; margin-bottom: 4px; text-transform: uppercase; }
+  .footer-block p { font-size: 14px; line-height: 1.4; }
+  .signature { text-align: center; margin-top: 18px; font-family: 'Caveat', cursive; font-size: 26px; color: var(--palm); }
+  .signature .heart { color: var(--coral); }
+  .sun-svg { position: absolute; top: 30px; left: 30px; width: 70px; opacity: 0.4; pointer-events: none; }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700;
+    color: var(--coral); text-decoration: none; margin-bottom: 14px;
+    padding: 4px 14px 4px 10px; background: var(--paper);
+    border: 1.5px solid var(--teal); border-radius: 999px;
+    box-shadow: 0 2px 0 var(--teal);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .back-link:hover, .back-link:active { transform: translateY(-1px); box-shadow: 0 3px 0 var(--teal); color: var(--coral-deep); }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .postcard { box-shadow: none; border: 2px solid var(--teal); }
+    .day:hover { transform: none; }
+    .back-link { display: none; }
+  }
+  @media (max-width: 900px) {
+    .days { grid-template-columns: repeat(2, 1fr); }
+    .title { font-size: 56px; }
+    .footer { grid-template-columns: 1fr; }
+    .stamp { display: none; }
+  }
+  @media (max-width: 540px) {
+    body { padding: 12px; }
+    .postcard { padding: 24px 18px; }
+    .days { grid-template-columns: 1fr; }
+    .title { font-size: 44px; }
+    .sun-svg { width: 50px; top: 18px; left: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div style="max-width: 1100px; margin: 0 auto;">
+  <a class="back-link" href="index.html">← Trip Hub</a>
+</div>
+
+<div class="postcard">
+
+  <svg class="sun-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="20" fill="#D4A746"/>
+    <g stroke="#D4A746" stroke-width="3" stroke-linecap="round">
+      <line x1="50" y1="8" x2="50" y2="22"/><line x1="50" y1="78" x2="50" y2="92"/>
+      <line x1="8" y1="50" x2="22" y2="50"/><line x1="78" y1="50" x2="92" y2="50"/>
+      <line x1="20" y1="20" x2="30" y2="30"/><line x1="70" y1="70" x2="80" y2="80"/>
+      <line x1="20" y1="80" x2="30" y2="70"/><line x1="70" y1="30" x2="80" y2="20"/>
+    </g>
+  </svg>
+
+  <div class="stamp">POSTAGE<span class="stamp-big">🌺</span>FIJI</div>
+
+  <header class="header">
+    <div class="eyebrow">The Gause Family Presents</div>
+    <h1 class="title">FIJI&nbsp;'26</h1>
+    <div class="subtitle">Eleven days of island time for the Gause family — Matt, Tammy &amp; Brianna</div>
+    <div class="dates">JUNE 4 — JUNE 14, 2026</div>
+  </header>
+
+  <section class="days">
+
+    <article class="day day--travel">
+      <div class="day-header"><span class="day-num">Day 1</span><span class="date">THU · 6/4</span></div>
+      <h3 class="day-title"><span class="day-emoji">🛫</span>Wheels Up!</h3>
+      <div class="day-body">
+        <p>SLC departure: <strong>9:50 PM</strong> ✈️</p>
+        <p>Goodbye Utah, hello International Date Line!</p>
+      </div>
+    </article>
+
+    <article class="day day--travel">
+      <div class="day-header"><span class="day-num">Day 2</span><span class="date">FRI · 6/5</span></div>
+      <h3 class="day-title"><span class="day-emoji">✈️</span>Sky Day</h3>
+      <div class="day-body">
+        <p>In flight ⏤ chasing the sunrise across the Pacific.</p>
+        <p><em>Friday gets eaten by the dateline!</em></p>
+      </div>
+    </article>
+
+    <article class="day day--bula">
+      <div class="day-header"><span class="day-num">Day 3</span><span class="date">SAT · 6/6</span></div>
+      <h3 class="day-title"><span class="day-emoji">🌺</span>BULA, Fiji!</h3>
+      <div class="day-body">
+        <p>Land at NAN ~<strong>3:50 AM</strong></p>
+        <p>Check in at the <strong>Sheraton</strong> 🏨</p>
+        <p>PM: Nadi loop — temple, gardens, mud pools 🛕</p>
+        <p>🍽️ TaxHawk Welcome Dinner</p>
+        <span class="tag tag-taxhawk">Group Event</span>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-header"><span class="day-num">Day 4</span><span class="date">SUN · 6/7</span></div>
+      <h3 class="day-title"><span class="day-emoji">🤿</span>Dive Day</h3>
+      <div class="day-body">
+        <p>Whitetip 2-tank dive — pickup <strong>8:30 AM</strong> at the Sheraton</p>
+        <p>Back ~1:30 PM · afternoon free at Port Denarau</p>
+        <span class="tag tag-booked">Booked · all 3</span>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-header"><span class="day-num">Day 5</span><span class="date">MON · 6/8</span></div>
+      <h3 class="day-title"><span class="day-emoji">🏝️</span>Mala Mala</h3>
+      <div class="day-body">
+        <p>Beach club day — <strong>8 AM – 4 PM</strong></p>
+        <p>Lunch + snorkel + cabanas 🐠</p>
+        <span class="tag tag-taxhawk">Group Event</span>
+      </div>
+    </article>
+
+    <article class="day day--travel">
+      <div class="day-header"><span class="day-num">Day 6</span><span class="date">TUE · 6/9</span></div>
+      <h3 class="day-title"><span class="day-emoji">🚐</span>Hotel Hop</h3>
+      <div class="day-body">
+        <p>1.5-hr bus to the <strong>InterContinental</strong> 🌴</p>
+        <p>Kid stations during check-in 🎨</p>
+        <p>🍽️ Welcome Lunch during check-in</p>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-header"><span class="day-num">Day 7</span><span class="date">WED · 6/10</span></div>
+      <h3 class="day-title"><span class="day-emoji">🛶</span>Sigatoka Safari</h3>
+      <div class="day-body">
+        <p>Jet boat up the river · <strong>8 AM – 3 PM</strong></p>
+        <p>Village visit, kava &amp; Fijian lunch</p>
+        <span class="tag tag-taxhawk">Group Event</span>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-header"><span class="day-num">Day 8</span><span class="date">THU · 6/11</span></div>
+      <h3 class="day-title"><span class="day-emoji">🌊</span>Free Day</h3>
+      <div class="day-body">
+        <p>Spa, golf, snorkel or just the beach</p>
+        <p>Rest up for tomorrow's dawn dive</p>
+        <span class="tag tag-chill">At leisure</span>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-header"><span class="day-num">Day 9</span><span class="date">FRI · 6/12</span></div>
+      <h3 class="day-title"><span class="day-emoji">🦈</span>Shark Dive</h3>
+      <div class="day-body">
+        <p>Beqa Lagoon — <strong>5:45 AM</strong> pickup</p>
+        <p>Eve: Polynesian dancers at the lounge</p>
+        <span class="tag tag-booked">Booked · all 3</span>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-header"><span class="day-num">Day 10</span><span class="date">SAT · 6/13</span></div>
+      <h3 class="day-title"><span class="day-emoji">🌅</span>Last Beach Day</h3>
+      <div class="day-body">
+        <p>One more day in paradise 🌴</p>
+        <p>🎉 TaxHawk Farewell Dinner (evening)</p>
+        <span class="tag tag-chill">Soak it in</span>
+      </div>
+    </article>
+
+    <article class="day day--vinaka">
+      <div class="day-header"><span class="day-num">Day 11</span><span class="date">SUN · 6/14</span></div>
+      <h3 class="day-title"><span class="day-emoji">👋</span>Vinaka, Fiji!</h3>
+      <div class="day-body">
+        <p>Late checkout · ballroom lunch</p>
+        <p>Marina shopping stop 🛍️</p>
+        <p>SLC-bound: <strong>9 PM</strong> ✈️</p>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer-block">
+      <h4>🏨 Where We Stay</h4>
+      <p><strong>Sheraton Fiji</strong> — Denarau Island<br><em>Nights 1-4</em></p>
+      <p style="margin-top: 4px;"><strong>InterContinental</strong> — Natadola Bay<br><em>Nights 5-9</em></p>
+    </div>
+    <div class="footer-block">
+      <h4>👜 Don't Forget</h4>
+      <p>Passports · sunscreen · reef-safe!<br>
+      Type-I plug adapters · swimsuits<br>
+      Cert cards for the dives</p>
+    </div>
+    <div class="footer-block">
+      <h4>🗣️ Useful Words</h4>
+      <p><strong>Bula</strong> — hello, hi, life, cheers!<br>
+      <strong>Vinaka</strong> — thank you<br>
+      <strong>Vinaka vakalevu</strong> — thanks a lot!</p>
+    </div>
+  </footer>
+
+  <div class="signature">
+    Made with palm trees &amp; <span class="heart">❤️</span> for Matt, Tammy &amp; Brianna
+  </div>
+
+</div>
+
+</body>
+</html>

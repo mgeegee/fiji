@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gause Family — Fiji Packing List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #F7F1E6;       /* warm sand */
+    --paper:     #FFFCF6;       /* cream paper */
+    --ink:       #221C16;       /* deep brown-black */
+    --ink-soft:  #564a3e;
+    --ocean:     #134E5E;       /* deep ocean teal */
+    --ocean-2:   #2A7B8F;       /* lighter teal */
+    --coral:     #D97757;       /* warm coral / Anthropic-y */
+    --gold:      #C49A4A;       /* sandy gold */
+    --sage:      #8FA386;
+    --rule:      #D9CFBE;
+    --shadow:    0 2px 6px rgba(34,28,22,0.06), 0 12px 32px -8px rgba(34,28,22,0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%,  rgba(217,119,87,0.08) 0, transparent 38%),
+      radial-gradient(circle at 88% 92%, rgba(19,78,94,0.07) 0, transparent 40%);
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 28px 80px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    text-decoration: none;
+    padding: 7px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    margin-bottom: 18px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .back-link:hover,
+  .back-link:active {
+    background: var(--ocean);
+    color: var(--paper);
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 36px 40px 32px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--ocean) 0%, var(--ocean-2) 35%, var(--gold) 65%, var(--coral) 100%);
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.05;
+    margin: 0 0 8px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--coral);
+  }
+  .subtitle {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+  .meta-grid .label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .meta-grid .value {
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ============ ALERT / KEY REMINDERS ============ */
+  .alert {
+    margin: 28px 0;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--coral);
+    border-radius: 3px;
+    padding: 22px 26px;
+    box-shadow: var(--shadow);
+  }
+  .alert-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--coral);
+    margin: 0 0 10px;
+  }
+  .alert ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .alert li {
+    margin: 6px 0;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .alert li strong { color: var(--ocean); }
+
+  /* ============ TOOLBAR ============ */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0 6px;
+  }
+  .btn {
+    background: var(--ocean);
+    color: var(--paper);
+    border: none;
+    padding: 9px 18px;
+    border-radius: 3px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+  .btn:hover { background: var(--ocean-2); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--ocean);
+    border: 1px solid var(--ocean);
+  }
+  .btn.ghost:hover { background: var(--ocean); color: var(--paper); }
+
+  /* ============ SECTIONS ============ */
+  .section {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin: 18px 0;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 22px 30px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: linear-gradient(180deg, var(--paper) 0%, #FBF6EC 100%);
+  }
+  .section-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--coral);
+    font-style: italic;
+    line-height: 1;
+  }
+  .section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: 1.55rem;
+    margin: 0;
+    color: var(--ink);
+    flex: 1;
+  }
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    font-weight: 600;
+  }
+  .section-body { padding: 18px 30px 24px; }
+
+  /* ============ CHECKLIST ============ */
+  .col-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 6px 36px;
+  }
+  ul.check {
+    list-style: none;
+    margin: 6px 0;
+    padding: 0;
+  }
+  ul.check li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  ul.check input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    border: 1.5px solid var(--ocean);
+    border-radius: 2px;
+    margin-top: 4px;
+    cursor: pointer;
+    position: relative;
+    background: var(--paper);
+    transition: background 0.15s;
+  }
+  ul.check input[type="checkbox"]:checked {
+    background: var(--ocean);
+  }
+  ul.check input[type="checkbox"]:checked::after {
+    content: "✓";
+    color: var(--paper);
+    font-size: 12px;
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    font-weight: 700;
+  }
+  ul.check label {
+    cursor: pointer;
+    flex: 1;
+  }
+  ul.check li.has-checked label {
+    color: var(--ink-soft);
+    text-decoration: line-through;
+    text-decoration-color: var(--rule);
+  }
+  .item-note {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    margin-left: 6px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ocean);
+    border: 1px solid var(--rule);
+    font-weight: 600;
+    vertical-align: 2px;
+  }
+  .pill.coral { color: var(--coral); border-color: rgba(217,119,87,0.4); }
+  .pill.gold  { color: var(--gold);  border-color: rgba(196,154,74,0.4); }
+  .pill.sage  { color: var(--sage);  border-color: rgba(143,163,134,0.5); }
+
+  .subheader {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin: 18px 0 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .subheader:first-child { margin-top: 0; }
+
+  /* ============ ACTIVITY CARDS ============ */
+  .activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .activity {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 16px 18px 14px;
+    position: relative;
+  }
+  .activity-date {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--coral);
+    margin-bottom: 2px;
+  }
+  .activity-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .activity ul {
+    margin: 0; padding-left: 16px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .activity ul li { margin: 3px 0; }
+  .activity .who {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    font-weight: 700;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--rule);
+  }
+
+  /* ============ LEAVE-AT-HOME ============ */
+  .leave-section {
+    background: linear-gradient(180deg, var(--paper) 0%, #FAF3E5 100%);
+  }
+  .leave-section ul.check input[type="checkbox"] {
+    border-color: var(--coral);
+  }
+  .leave-section ul.check input[type="checkbox"]:checked {
+    background: var(--coral);
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    margin-top: 36px;
+    padding: 22px 30px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    border-top: 1px solid var(--rule);
+  }
+  .footer a { color: var(--ocean); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  .footer .small {
+    font-size: 0.72rem;
+    margin-top: 8px;
+    color: var(--ink-soft);
+    opacity: 0.8;
+  }
+
+  /* ============ PRINT ============ */
+  @media print {
+    body { background: white; }
+    body::before, body::after { display: none; }
+    .toolbar { display: none; }
+    .back-link { display: none; }
+    .wrap { padding: 0; max-width: none; }
+    .section, .header, .alert {
+      box-shadow: none;
+      page-break-inside: avoid;
+      border-color: #ccc;
+    }
+    .section { margin: 10px 0; }
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.25rem; }
+    .header::before { background: var(--ocean); }
+    ul.check input[type="checkbox"] {
+      border: 1px solid #333 !important;
+      background: white !important;
+    }
+    ul.check input[type="checkbox"]:checked {
+      background: #333 !important;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 24px 16px 60px; }
+    .header { padding: 28px 22px 24px; }
+    .section-head { padding: 18px 20px 12px; flex-wrap: wrap; }
+    .section-body { padding: 14px 20px 20px; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <a class="back-link" href="index.html">← Trip Hub</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="eyebrow">TaxHawk Fiji 2026 · Packing Manifest</div>
+    <h1>The Gauses <em>go to Fiji</em></h1>
+    <p class="subtitle">A 10-day packing list for Matt, Tammy &amp; Brianna — built around the trip's actual flights, resorts, and excursions.</p>
+    <div class="meta-grid">
+      <div>
+        <div class="label">Travel Dates</div>
+        <div class="value">June 4 – 14, 2026</div>
+      </div>
+      <div>
+        <div class="label">Departure</div>
+        <div class="value">SLC → NAN · Fiji Airways</div>
+      </div>
+      <div>
+        <div class="label">Stay 1 (Jun 6–9)</div>
+        <div class="value">Sheraton Fiji · Denarau</div>
+      </div>
+      <div>
+        <div class="label">Stay 2 (Jun 9–14)</div>
+        <div class="value">InterContinental · Natadola</div>
+      </div>
+      <div>
+        <div class="label">Bag Allowance</div>
+        <div class="value">1 × 50 lb checked + 1 carry-on per person</div>
+      </div>
+      <div>
+        <div class="label">Local Power</div>
+        <div class="value">Type I plug · 240 V · 50 Hz</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ TOOLBAR ============ -->
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">Print List</button>
+    <button class="btn ghost" onclick="resetAll()">Reset Checks</button>
+  </div>
+
+  <!-- ============ KEY REMINDERS ============ -->
+  <div class="alert">
+    <h3 class="alert-title">Before you pack — the Fiji-specific stuff</h3>
+    <ul>
+      <li><strong>Passports must be valid through December 14, 2026</strong> (six months past return). Passport cards are not valid for international air.</li>
+      <li><strong>Bring Type I (Australia / NZ) plug adapters</strong> — at least 3 or 4 for the family. The TESSAN multi-port adapters from the SharePoint page are a solid pick.</li>
+      <li><strong>Leave US hair tools at home.</strong> Fiji runs 240 V; an adapter alone will fry the tool (or your hair). Resorts provide hair dryers.</li>
+      <li><strong>Pack a 2-prong (single-jack) headphone adapter for the Fiji Airways flight</strong> — the airline jacks split audio across two ports, so a standard plug only gives you half the audio.</li>
+      <li><strong>Water shoes for Mala Mala (Jun 8)</strong> — you walk out over rocks to the snorkel spots.</li>
+      <li><strong>Sigatoka River Safari &amp; Village (Jun 10):</strong> shoulders covered, no hats, no head coverings. Sarongs are provided on-site.</li>
+      <li><strong>Whitetip 2-tank dive (Jun 7):</strong> bring original cert cards + logbooks for all three. Pickup 8:30 AM at the Sheraton foyer. Pay on the day — FJ$450 pp (cash, or card +4%).</li>
+      <li><strong>Beqa Lagoon Shark Dive (Jun 12):</strong> 5:45 AM pickup — apply scopolamine patches by ~2 AM. Cert cards required; lunch in Pacific Harbor is on your own.</li>
+      <li><strong>Nadi afternoon loop (Jun 6):</strong> the temple needs shoulders covered + shoes off inside; pack a swimsuit, flip-flops &amp; a change of clothes for the Sabeto mud pools.</li>
+    </ul>
+  </div>
+
+  <!-- ============ DOCUMENTS & MONEY ============ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <h2>Documents, Money &amp; Confirmations</h2>
+      <div class="section-tag">Carry-on · Don't check</div>
+    </div>
+    <div class="section-body">
+      <div class="col-2">
+        <ul class="check">
+          <li><input type="checkbox" id="d1"><label for="d1">Passports — Matt, Tammy, Brianna <span class="item-note">Confirm each is valid through Dec 14, 2026. Photograph each, email to yourself, and store a copy in cloud.</span></label></li>
+          <li><input type="checkbox" id="d2"><label for="d2">Driver's license / state ID</label></li>
+          <li><input type="checkbox" id="d3"><label for="d3">Primary credit card (Visa) <span class="item-note">Prefer no foreign transaction fees — your main card for FJD spending.</span></label></li>
+          <li><input type="checkbox" id="d4"><label for="d4">Backup credit card (Visa or Mastercard) <span class="item-note">Amex is hit-or-miss in Fiji. Notify both card issuers of travel.</span></label></li>
+          <li><input type="checkbox" id="d5"><label for="d5">$100–$200 USD to exchange <span class="item-note">Better rates at exchange counters than hotel front desks.</span></label></li>
+          <li><input type="checkbox" id="d6"><label for="d6">Small FJD bills for taxis, markets &amp; village donations</label></li>
+        </ul>
+        <ul class="check">
+          <li><input type="checkbox" id="d7"><label for="d7">Travel insurance policy info <span class="item-note">Morris-offered Arch RoamRight Pro Plus, or your own — bring the policy number + 24-hr assist phone.</span></label></li>
+          <li><input type="checkbox" id="d8"><label for="d8">Health insurance card + photo of front/back</label></li>
+          <li><input type="checkbox" id="d9"><label for="d9">Morris registration confirmation #93581489 <span class="item-note">taxhawkeventsupport@morrisincentives.com · 801-483-6444</span></label></li>
+          <li><input type="checkbox" id="d10"><label for="d10">Aventri Events app downloaded <span class="item-note">Password: <code>taxhawk26</code> · access code 466470 · username mgause@taxhawk.com.</span></label></li>
+          <li><input type="checkbox" id="d11"><label for="d11">Trip itinerary printout (Fiji_Itinerary.html)</label></li>
+          <li><input type="checkbox" id="d12"><label for="d12">Dive booking confirmations <span class="item-note">Whitetip: Andrew · info@whitetipmarineadventures.com · +679 9994540. Beqa shark dive day-of details.</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARRY-ON ESSENTIALS ============ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <h2>Carry-On Essentials</h2>
+      <div class="section-tag">SLC departs 9:50 PM Jun 4</div>
+    </div>
+    <div class="section-body">
+      <div class="col-2">
+        <ul class="check">
+          <li><input type="checkbox" id="c1"><label for="c1">Empty reusable water bottle per person <span class="item-note">Fill after security. Resorts have filtered refill stations.</span></label></li>
+          <li><input type="checkbox" id="c2"><label for="c2"><strong>2-prong headphone adapter</strong> <span class="pill coral">Fiji Airways</span> <span class="item-note">Without it, only one audio channel works with airline-provided headphones.</span></label></li>
+          <li><input type="checkbox" id="c3"><label for="c3">Wireless earbuds + AirFly transmitter (optional)</label></li>
+          <li><input type="checkbox" id="c4"><label for="c4">Phones, chargers, charging cables (USB-C + Lightning)</label></li>
+          <li><input type="checkbox" id="c5"><label for="c5">Portable battery / power bank (TSA: in carry-on only)</label></li>
+          <li><input type="checkbox" id="c6"><label for="c6">Laptop + charger (if anyone's bringing one)</label></li>
+          <li><input type="checkbox" id="c7"><label for="c7">Neck pillow, eye mask, light blanket / hoodie</label></li>
+          <li><input type="checkbox" id="c8"><label for="c8">Compression socks</label></li>
+        </ul>
+        <ul class="check">
+          <li><input type="checkbox" id="c9"><label for="c9">Change of clothes per person <span class="item-note">Arriving ~3:50 AM Fiji time on Jun 6 — refresh before resort check-in.</span></label></li>
+          <li><input type="checkbox" id="c10"><label for="c10">Toothbrush, toothpaste, deodorant (TSA-compliant)</label></li>
+          <li><input type="checkbox" id="c11"><label for="c11">Prescription medications <span class="pill coral">Original bottles</span></label></li>
+          <li><input type="checkbox" id="c12"><label for="c12">Glasses + contacts + solution (3.4 oz limit)</label></li>
+          <li><input type="checkbox" id="c13"><label for="c13">Snacks for the long flight</label></li>
+          <li><input type="checkbox" id="c14"><label for="c14">Flight entertainment: tablet/phone pre-loaded, headphones, book or journal</label></li>
+          <li><input type="checkbox" id="c15"><label for="c15">Pen for arrival / customs forms</label></li>
+          <li><input type="checkbox" id="c16"><label for="c16">Hand sanitizer + wipes (travel size)</label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOTHING ============ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <h2>Clothing</h2>
+      <div class="section-tag">68–86 °F · dry season · resort attire required</div>
+    </div>
+    <div class="section-body">
+
+      <div class="subheader">Beach &amp; Casual Daywear · everyone</div>
+      <div class="col-2">
+        <ul class="check">
+          <li><input type="checkbox" id="cl1"><label for="cl1">2–3 swimsuits per person <span class="item-note">Pack at least one in carry-on in case bags delay.</span></label></li>
+          <li><input type="checkbox" id="cl2"><label for="cl2">Rashguard / swim shirt each <span class="item-note">Sun + sting + reef protection; doubles under wetsuits on dive days.</span></label></li>
+          <li><input type="checkbox" id="cl3"><label for="cl3">Beach cover-ups / sarongs (whoever wants them)</label></li>
+          <li><input type="checkbox" id="cl4"><label for="cl4">Casual shorts × 4–5 per person</label></li>
+        </ul>
+        <ul class="check">
+          <li><input type="checkbox" id="cl5"><label for="cl5">T-shirts / tanks × 6–7 per person</label></li>
+          <li><input type="checkbox" id="cl6"><label for="cl6">Sun hat / wide-brim hat for each of you <span class="item-note">Bring for sun — but remove before entering any village.</span></label></li>
+          <li><input type="checkbox" id="cl7"><label for="cl7">Light cover / cardigan for evenings (low 70s°F)</label></li>
+          <li><input type="checkbox" id="cl8"><label for="cl8">Pajamas / sleepwear</label></li>
+        </ul>
+      </div>
+
+      <div class="subheader">Smart Resort Attire <span class="pill">Dinners</span></div>
+      <p style="margin: 6px 0 8px; font-size: 0.88rem; color: var(--ink-soft);">Sheraton and InterContinental restaurants require "smart resort attire" — no swimsuits, proper footwear. Includes Welcome Dinner (Sat Jun 6) and Farewell Dinner (Sat Jun 13).</p>
+      <div class="col-2">
+        <ul class="check">
+          <li><input type="checkbox" id="cl9"><label for="cl9">Matt: 2–3 collared / sleeved shirts + your TaxHawk shirt for the Welcome Dinner</label></li>
+          <li><input type="checkbox" id="cl10"><label for="cl10">Matt: long pants or nicer shorts + dress sandals / loafers</label></li>
+        </ul>
+        <ul class="check">
+          <li><input type="checkbox" id="cl11"><label for="cl11">Tammy &amp; Brianna: 2–3 sundresses or top + skirt outfits</label></li>
+          <li><input type="checkbox" id="cl12"><label for="cl12">Wedges / nice sandals + simple accessories</label></li>
+        </ul>
+      </div>
+
+      <div class="subheader">Village Visit · Wednesday · June 10 <span class="pill coral">Shoulders covered · no hats</span></div>
+      <div class="col-2">
+        <ul class="check">
+          <li><input type="checkbox" id="cl13"><label for="cl13">Each adult: top with covered shoulders + bottoms past the knee</label></li>
+          <li><input type="checkbox" id="cl14"><label for="cl14">Optional: bring your own sarong / wrap <span class="item-note">Sarongs are provided on-site, but a familiar one is nice.</span></label></li>
+        </ul>
+        <ul class="check">
+          <li><input type="checkbox" id="cl15"><label for="cl15">Brianna: sleeved (no-tank) top + knee-length skirt/pants</label></li>
+          <li><input type="checkbox" id="cl16"><label for="cl16">Slip-on walking shoes (covered, not open sandals)</label></li>
+        </ul>
+      </div>
+
+      <div class="subheader">Active / Excursion Wear</div>
+      <div class="col-2">
+        <ul class="check">
+          <li><input type="checkbox" id="cl17"><label for="cl17">Rashguards / dive skins for all three <span class="item-note">Worn under the wetsuit on dive days (Jun 7 + Jun 12) — prevents chafe and adds sun + sting protection.</span></label></li>
+          <li><input type="checkbox" id="cl18"><label for="cl18">Workout / yoga set if anyone's planning resort fitness</label></li>
+        </ul>
+        <ul class="check">
+          <li><input type="checkbox" id="cl19"><label for="cl19">Light rain jacket or packable windbreaker (1 per adult)</label></li>
+          <li><input type="checkbox" id="cl20"><label for="cl20">Socks (athletic + few dress) + plenty of underwear</label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTWEAR ============ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <h2>Footwear</h2>
+      <div class="section-tag">3 categories minimum</div>
+    </div>
+    <div class="section-body">
+      <ul class="check col-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 36px;">
+        <li><input type="checkbox" id="f1"><label for="f1">Sandals / flip-flops — one casual pair per person</label></li>
+        <li><input type="checkbox" id="f2"><label for="f2">Dressier sandals or loafers <span class="item-note">For resort restaurants — no swimsuits / no flip-flops policy.</span></label></li>
+        <li><input type="checkbox" id="f3"><label for="f3"><strong>Water shoes</strong> per person <span class="pill coral">Mala Mala Jun 8</span> <span class="item-note">Required to walk out over rocks to snorkeling spots.</span></label></li>
+        <li><input type="checkbox" id="f4"><label for="f4">Dive booties if you own them <span class="item-note">Otherwise provided with rental gear on the Jun 7 + Jun 12 dives.</span></label></li>
+        <li><input type="checkbox" id="f5"><label for="f5">Slip-on travel shoes for flight</label></li>
+        <li><input type="checkbox" id="f6"><label for="f6">Walking shoes for village visit (covered, not open sandals)</label></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ TOILETRIES & HEALTH ============ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <h2>Toiletries &amp; Health</h2>
+      <div class="section-tag">Strong sun + bugs · GI sensitivity</div>
+    </div>
+    <div class="section-body">
+      <div class="col-2">
+        <ul class="check">
+          <li><input type="checkbox" id="t1"><label for="t1"><strong>Reef-safe sunscreen</strong> SPF 50+ — bring more than you think <span class="item-note">UV is much stronger than UT. Expensive to buy on-island.</span></label></li>
+          <li><input type="checkbox" id="t2"><label for="t2">Mineral / zinc sun stick for faces</label></li>
+          <li><input type="checkbox" id="t3"><label for="t3">After-sun lotion / aloe</label></li>
+          <li><input type="checkbox" id="t4"><label for="t4"><strong>Bug spray</strong> with DEET or picaridin <span class="item-note">Bugs are stronger on the islands — evenings especially.</span></label></li>
+          <li><input type="checkbox" id="t5"><label for="t5">Sunglasses with strap (everyone)</label></li>
+          <li><input type="checkbox" id="t6"><label for="t6">Lip balm with SPF</label></li>
+          <li><input type="checkbox" id="t7"><label for="t7">Toothbrush, toothpaste, floss (×3)</label></li>
+          <li><input type="checkbox" id="t8"><label for="t8">Shampoo / conditioner / body wash <span class="item-note">Resorts provide, but bring travel sizes for excursion days.</span></label></li>
+          <li><input type="checkbox" id="t9"><label for="t9">Deodorant, razors, hair brushes/combs</label></li>
+        </ul>
+        <ul class="check">
+          <li><input type="checkbox" id="t10"><label for="t10">All prescription meds (original bottles + a few days extra)</label></li>
+          <li><input type="checkbox" id="t11"><label for="t11">Sinus/dive kit for Matt: pseudoephedrine, steroid nasal spray, saline rinse <span class="item-note">Start spray 24 hrs before each dive day. Don't dive if fully blocked.</span></label></li>
+          <li><input type="checkbox" id="t12"><label for="t12">Pain reliever (ibuprofen / acetaminophen)</label></li>
+          <li><input type="checkbox" id="t13"><label for="t13">Anti-diarrheal (Imodium) + electrolyte packets <span class="item-note">GI risk from new bacteria is real. Drink filtered water only.</span></label></li>
+          <li><input type="checkbox" id="t14"><label for="t14">Antihistamines (Benadryl / Zyrtec) + hydrocortisone cream</label></li>
+          <li><input type="checkbox" id="t15"><label for="t15"><strong>Scopolamine patches</strong> + backup Bonine <span class="item-note">One per person per boat day: Whitetip (Jun 7), Mala Mala (Jun 8), shark dive (Jun 12), Sigatoka jet boat (Jun 10).</span></label></li>
+          <li><input type="checkbox" id="t16"><label for="t16">Ear-drying drops (Swim-Ear) <span class="item-note">After repeated diving / snorkeling.</span></label></li>
+          <li><input type="checkbox" id="t17"><label for="t17">Tweezers, nail clippers, small scissors (checked bag)</label></li>
+          <li><input type="checkbox" id="t18"><label for="t18">Tampons / feminine hygiene (own brand)</label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ELECTRONICS ============ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">06</div>
+      <h2>Electronics &amp; Power</h2>
+      <div class="section-tag">Type I · 240 V · 50 Hz</div>
+    </div>
+    <div class="section-body">
+      <div class="col-2">
+        <ul class="check">
+          <li><input type="checkbox" id="e1"><label for="e1"><strong>3–4 Type I plug adapters</strong> <span class="pill coral">AU/NZ</span> <span class="item-note">TESSAN multi-port adapters with USB-A + USB-C are a one-stop fix. The SharePoint page links a few good options.</span></label></li>
+          <li><input type="checkbox" id="e2"><label for="e2">USB-C cables × 3+ and Lightning cables × 2+</label></li>
+          <li><input type="checkbox" id="e3"><label for="e3">Wall chargers (one per device family)</label></li>
+          <li><input type="checkbox" id="e4"><label for="e4">Power bank (carry-on only) + its cable</label></li>
+          <li><input type="checkbox" id="e5"><label for="e5">2-prong headphone adapter for Fiji Airways</label></li>
+        </ul>
+        <ul class="check">
+          <li><input type="checkbox" id="e6"><label for="e6">Phone + Apple Watch chargers</label></li>
+          <li><input type="checkbox" id="e7"><label for="e7">Tablets + cases + chargers</label></li>
+          <li><input type="checkbox" id="e8"><label for="e8"><strong>GoPro / underwater camera</strong> + spare battery + SD card <span class="item-note">Great for Mala Mala, both dives, and Sigatoka.</span></label></li>
+          <li><input type="checkbox" id="e9"><label for="e9">Waterproof phone pouch or dry bag</label></li>
+          <li><input type="checkbox" id="e10"><label for="e10">Kindle / e-reader + charger</label></li>
+        </ul>
+      </div>
+      <div style="margin-top: 12px; padding: 10px 14px; background: var(--bg); border-left: 3px solid var(--coral); font-size: 0.88rem; color: var(--ink-soft);">
+        <strong style="color: var(--coral);">Don't bring:</strong> US curling irons, straighteners, or hairdryers. Fiji is 240 V; even with an adapter, US-only hair tools will fry. Both resorts provide hair dryers in-room.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEACH & ACTIVITY GEAR ============ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">07</div>
+      <h2>Beach &amp; Activity Gear</h2>
+      <div class="section-tag">Resort provides most basics</div>
+    </div>
+    <div class="section-body">
+      <ul class="check col-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 36px;">
+        <li><input type="checkbox" id="b1"><label for="b1">Personal snorkel + mask (×3) <span class="item-note">All TaxHawk activities provide gear, but personal masks fit better — also nice for the dives.</span></label></li>
+        <li><input type="checkbox" id="b2"><label for="b2">Dive computers + log books if owned <span class="item-note">Rental provided otherwise. Bring original cert cards for both dives.</span></label></li>
+        <li><input type="checkbox" id="b3"><label for="b3">Dry bag for excursions (10–20 L)</label></li>
+        <li><input type="checkbox" id="b4"><label for="b4">Small daypack / beach bag</label></li>
+        <li><input type="checkbox" id="b5"><label for="b5">Quick-dry beach towel <span class="item-note">Resort towels for poolside; this is for excursions.</span></label></li>
+        <li><input type="checkbox" id="b6"><label for="b6">Mask defog drops / spray</label></li>
+        <li><input type="checkbox" id="b7"><label for="b7">Reusable shopping tote / market bag</label></li>
+        <li><input type="checkbox" id="b8"><label for="b8">Reef-walker slip-ons (alt to water shoes)</label></li>
+        <li><input type="checkbox" id="b9"><label for="b9">Save-A-Dive kit (mask strap, fin strap, o-rings) if Matt has one</label></li>
+        <li><input type="checkbox" id="b10"><label for="b10">Book / paperback for the beach</label></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ BRIANNA EXTRAS ============ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">08</div>
+      <h2>Brianna's Extras</h2>
+      <div class="section-tag">Long flight · diver · resort teen</div>
+    </div>
+    <div class="section-body">
+      <div class="col-2">
+        <ul class="check">
+          <li><input type="checkbox" id="k1"><label for="k1">Original cert card + logbook <span class="item-note">Required for both dives. Confirm she meets Beqa age/cert requirements (typically 15+).</span></label></li>
+          <li><input type="checkbox" id="k2"><label for="k2">Personal mask + dive computer if owned</label></li>
+          <li><input type="checkbox" id="k3"><label for="k3">Motion sickness meds / patch <span class="item-note">Important for the dives + Sigatoka jet boat if she's prone to it.</span></label></li>
+          <li><input type="checkbox" id="k4"><label for="k4">Phone + charger + AirPods / headphones</label></li>
+          <li><input type="checkbox" id="k5"><label for="k5">E-reader / book / journal for the 11-hr flight</label></li>
+        </ul>
+        <ul class="check">
+          <li><input type="checkbox" id="k6"><label for="k6">Reusable water bottle</label></li>
+          <li><input type="checkbox" id="k7"><label for="k7">Skincare + facial sunscreen + acne / spot treatment</label></li>
+          <li><input type="checkbox" id="k8"><label for="k8">Hairbrush + ties + dry shampoo <span class="item-note">Salt + neoprene = tangles on dive days.</span></label></li>
+          <li><input type="checkbox" id="k9"><label for="k9">Period products (own brand)</label></li>
+          <li><input type="checkbox" id="k10"><label for="k10">Familiar snacks for the plane</label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITY-SPECIFIC ============ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">09</div>
+      <h2>Excursion Day Grab-Bags</h2>
+      <div class="section-tag">Pack the night before</div>
+    </div>
+    <div class="section-body">
+      <div class="activity-grid">
+
+        <div class="activity">
+          <div class="activity-date">Monday · June 8</div>
+          <h3 class="activity-title">Mala Mala Beach Club</h3>
+          <ul>
+            <li>Water shoes (rocky entry)</li>
+            <li>Swimsuit under clothes</li>
+            <li>Reef-safe sunscreen</li>
+            <li>Dry bag + towel</li>
+            <li>Hat + sunglasses</li>
+            <li>Refillable water bottle</li>
+          </ul>
+          <div class="who">Whole family · 8 AM lobby</div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-date">Wednesday · June 10</div>
+          <h3 class="activity-title">Sigatoka River Safari &amp; Village</h3>
+          <ul>
+            <li>Shoulders covered, no hats inside village</li>
+            <li>Modest knee-length bottoms</li>
+            <li>Closed walking shoes</li>
+            <li>Sunglasses, sunscreen</li>
+            <li>Small cash donation (FJD)</li>
+            <li>Dramamine for jet boat</li>
+          </ul>
+          <div class="who">Whole family · 8 AM – 3 PM</div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-date">Sunday · June 7</div>
+          <h3 class="activity-title">Whitetip 2-Tank Dive</h3>
+          <ul>
+            <li>Original cert cards + logbooks</li>
+            <li>Swimsuit + rashguard under clothes</li>
+            <li>Dive computer + mask if owned</li>
+            <li>Reef-safe sunscreen + hat</li>
+            <li>Dry bag + quick-dry towel</li>
+            <li>Cash/card for the FJ$450 pp</li>
+          </ul>
+          <div class="who">All three divers · 8:30 AM Sheraton pickup</div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-date">Friday · June 12</div>
+          <h3 class="activity-title">Beqa Lagoon Shark Dive</h3>
+          <ul>
+            <li>Cert cards + logbooks</li>
+            <li>Scopolamine patch on by ~2 AM</li>
+            <li>Swimsuit + rashguard under clothes</li>
+            <li>Dry bag, towel, hat, sunglasses</li>
+            <li>Cash for Pacific Harbor lunch</li>
+          </ul>
+          <div class="who">All three divers · 5:45 AM pickup</div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-date">Saturday · June 6</div>
+          <h3 class="activity-title">Nadi Afternoon Loop</h3>
+          <ul>
+            <li>Shoulders covered for the temple</li>
+            <li>Slip-off shoes (off inside temple)</li>
+            <li>Swimsuit + change of clothes</li>
+            <li>Flip-flops + small towel for mud pools</li>
+            <li>Small FJD cash + sunscreen</li>
+          </ul>
+          <div class="who">Whole family · afternoon before Welcome Dinner</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEAVE AT HOME ============ -->
+  <section class="section leave-section">
+    <div class="section-head">
+      <div class="section-num">10</div>
+      <h2>Leave at Home</h2>
+      <div class="section-tag">Don't waste the 50 lb on these</div>
+    </div>
+    <div class="section-body">
+      <ul class="check col-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 36px;">
+        <li><input type="checkbox" id="lh1"><label for="lh1">US curling irons, straighteners, hair dryers <span class="item-note">240 V will fry them even with an adapter.</span></label></li>
+        <li><input type="checkbox" id="lh2"><label for="lh2">Passport card <span class="item-note">Not valid for international air travel.</span></label></li>
+        <li><input type="checkbox" id="lh3"><label for="lh3">Valuable jewelry you won't actually wear</label></li>
+        <li><input type="checkbox" id="lh4"><label for="lh4">Beach towels (resort provides poolside)</label></li>
+        <li><input type="checkbox" id="lh5"><label for="lh5">Heavy hiking boots</label></li>
+        <li><input type="checkbox" id="lh6"><label for="lh6">Bulky umbrella (dry season + small packable rain jacket is enough)</label></li>
+        <li><input type="checkbox" id="lh7"><label for="lh7">Large electronics you don't need</label></li>
+        <li><input type="checkbox" id="lh8"><label for="lh8">More than a few US dollars cash <span class="item-note">USD is not widely accepted outside tourist-focused spots.</span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div>
+      <a href="https://taxhawk1.sharepoint.com/sites/TH_FT/SitePages/Fiji%20-%202026.aspx">TaxHawk Fiji 2026 SharePoint</a>
+      &nbsp;·&nbsp;
+      <a href="https://na.eventscloud.com/website/92740/">Morris Trip Website</a>
+      &nbsp;·&nbsp;
+      <a href="https://discoverfiji.com/">Discover Fiji Activities</a>
+    </div>
+    <div class="small">
+      Built for the Gause family · Bula, Fiji 🌺 · Pairs with <code>Fiji_Itinerary.html</code> &amp; <code>Fiji_Schedule.html</code>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Strike-through label when checked
+  document.querySelectorAll('ul.check input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', e => {
+      const li = e.target.closest('li');
+      if (li) li.classList.toggle('has-checked', e.target.checked);
+    });
+  });
+
+  function resetAll() {
+    document.querySelectorAll('ul.check input[type="checkbox"]').forEach(cb => {
+      cb.checked = false;
+      const li = cb.closest('li');
+      if (li) li.classList.remove('has-checked');
+    });
+  }
+</script>
+
+</body>
+</html>

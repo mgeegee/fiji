@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gause Family — Fiji '26 Trip Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Yeseva+One&family=Caveat:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --cream: #FBF1DA;
+    --paper: #FFFCF0;
+    --teal: #0A4D5F;
+    --teal-deep: #073644;
+    --coral: #E5673C;
+    --coral-deep: #C44A1F;
+    --gold: #D4A746;
+    --palm: #2D5A3D;
+    --pink: #F2B5A7;
+    --ink: #1A2E33;
+    --ink-soft: #4a5b60;
+    --shadow: rgba(7, 54, 68, 0.18);
+    --rule: rgba(10, 77, 95, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 24px 16px 40px;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(229, 103, 60, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(45, 90, 61, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(212, 167, 70, 0.10) 0%, transparent 35%);
+  }
+
+  .container { max-width: 720px; margin: 0 auto; }
+
+  .postcard-header {
+    background: var(--paper);
+    border: 2px solid var(--teal);
+    box-shadow: 0 1px 0 var(--paper), 0 4px 0 var(--teal), 0 8px 24px var(--shadow);
+    padding: 28px 28px 22px;
+    text-align: center;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .taxhawk-logo { display: block; width: 108px; height: auto; margin: 0 auto 14px; }
+  .presented-by {
+    display: block; font-family: 'Caveat', cursive; font-size: 16px;
+    color: var(--ink-soft); letter-spacing: 0.5px; margin-bottom: 4px;
+  }
+  .eyebrow {
+    font-family: 'Caveat', cursive; color: var(--coral);
+    font-size: 22px; font-weight: 700; letter-spacing: 1px;
+  }
+  h1 {
+    font-family: 'Yeseva One', serif; font-size: 52px; color: var(--teal-deep);
+    line-height: 0.95; text-shadow: 3px 3px 0 var(--gold); margin: 4px 0;
+  }
+  .dates {
+    display: inline-block; margin-top: 8px; padding: 5px 16px;
+    border: 1.5px solid var(--teal); border-radius: 999px;
+    font-family: 'Yeseva One', serif; font-size: 12px;
+    color: var(--teal-deep); letter-spacing: 2px;
+  }
+
+  .today-card {
+    background: linear-gradient(135deg, rgba(229, 103, 60, 0.10) 0%, rgba(212, 167, 70, 0.16) 100%);
+    border: 2px solid var(--coral);
+    box-shadow: 0 1px 0 var(--paper), 0 4px 0 var(--coral), 0 8px 18px var(--shadow);
+    border-radius: 4px; padding: 20px 22px 18px; margin-bottom: 18px;
+  }
+  .today-eyebrow { font-family: 'Caveat', cursive; color: var(--coral-deep); font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+  .today-title { font-family: 'Yeseva One', serif; color: var(--teal-deep); font-size: 24px; line-height: 1.15; margin: 2px 0 8px; }
+  .today-body { font-size: 16px; color: var(--ink); line-height: 1.5; }
+  .today-body p { margin-bottom: 4px; }
+  .today-body p:last-child { margin-bottom: 0; }
+  .today-body strong { color: var(--coral-deep); }
+
+  .hero-tiles { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+  a.tile {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 18px; background: var(--paper);
+    border: 1.5px solid var(--teal); border-radius: 4px;
+    color: var(--ink); text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 2px 0 var(--teal);
+  }
+  a.tile:hover, a.tile:active { transform: translateY(-2px); box-shadow: 0 4px 0 var(--teal); }
+  .tile .icon { font-size: 32px; line-height: 1; width: 44px; text-align: center; flex-shrink: 0; }
+  .tile .label-wrap { flex: 1; min-width: 0; }
+  .tile .label { display: block; font-family: 'Yeseva One', serif; font-size: 18px; color: var(--teal-deep); line-height: 1.15; }
+  .tile .sub { display: block; font-style: italic; font-size: 14px; color: var(--palm); margin-top: 2px; }
+  .tile .arrow { font-family: 'Caveat', cursive; font-size: 26px; color: var(--coral); font-weight: 700; flex-shrink: 0; }
+
+  .section {
+    background: var(--paper); border: 1.5px solid var(--teal);
+    box-shadow: 0 1px 0 var(--paper), 0 3px 0 var(--teal), 0 6px 16px var(--shadow);
+    border-radius: 4px; padding: 20px 22px 16px; margin-bottom: 16px;
+  }
+  .section h2 {
+    font-family: 'Yeseva One', serif; color: var(--teal-deep);
+    font-size: 22px; line-height: 1.1; padding-bottom: 10px; margin-bottom: 12px;
+    border-bottom: 1px dashed var(--teal);
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .section h2 .num { font-family: 'Caveat', cursive; font-size: 26px; color: var(--coral); font-weight: 700; }
+
+  a.res { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px dotted var(--rule); text-decoration: none; color: var(--ink); }
+  a.res:last-child { border-bottom: none; }
+  .res .ic { font-size: 22px; width: 32px; text-align: center; flex-shrink: 0; }
+  .res .body { flex: 1; min-width: 0; }
+  .res .name { display: block; font-family: 'Yeseva One', serif; font-size: 15px; color: var(--teal-deep); line-height: 1.2; }
+  .res .meta { display: block; font-size: 13px; color: var(--ink-soft); font-style: italic; margin-top: 3px; line-height: 1.35; }
+  .res .meta code { font-family: 'Caveat', cursive; font-style: normal; color: var(--coral-deep); font-size: 17px; font-weight: 700; background: none; }
+  a.res:hover .name { color: var(--coral-deep); }
+
+  .booking { background: rgba(229, 103, 60, 0.05); border: 1px solid rgba(229, 103, 60, 0.30); border-left: 4px solid var(--coral); border-radius: 3px; padding: 12px 14px; margin-bottom: 10px; }
+  .booking:last-child { margin-bottom: 0; }
+  .booking-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; gap: 10px; flex-wrap: wrap; }
+  .booking-title { font-family: 'Yeseva One', serif; color: var(--teal-deep); font-size: 16px; }
+  .booking-when { font-family: 'Caveat', cursive; color: var(--coral-deep); font-size: 19px; font-weight: 700; white-space: nowrap; }
+  .booking-meta { font-size: 14.5px; color: var(--ink); line-height: 1.45; }
+  .booking-meta strong { color: var(--teal-deep); }
+  .booking-meta code { font-family: 'Caveat', cursive; font-style: normal; color: var(--coral-deep); font-size: 17px; font-weight: 700; }
+  .booking-actions { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .action-btn { display: inline-flex; align-items: center; gap: 4px; font-family: 'Yeseva One', serif; font-size: 11px; padding: 5px 12px; border-radius: 999px; text-decoration: none; background: var(--teal); color: var(--paper); letter-spacing: 0.6px; }
+  .action-btn.coral { background: var(--coral); }
+
+  a.phone-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dotted var(--rule); text-decoration: none; color: var(--ink); }
+  a.phone-row:last-child { border-bottom: none; }
+  .phone-who { display: block; font-family: 'Yeseva One', serif; font-size: 14px; color: var(--teal-deep); line-height: 1.2; }
+  .phone-when { display: block; font-style: italic; font-size: 12px; color: var(--ink-soft); margin-top: 2px; line-height: 1.3; }
+  .phone-num { font-family: 'Caveat', cursive; font-size: 20px; color: var(--coral-deep); font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+
+  footer { text-align: center; margin: 26px 0 6px; font-family: 'Caveat', cursive; font-size: 20px; color: var(--palm); }
+  footer .heart { color: var(--coral); }
+
+  @media (max-width: 540px) {
+    body { padding: 16px 12px 32px; }
+    h1 { font-size: 40px; }
+    .postcard-header { padding: 22px 18px 18px; }
+    .taxhawk-logo { width: 88px; margin-bottom: 10px; }
+    .presented-by { font-size: 15px; }
+    .section { padding: 16px 16px 14px; }
+    .section h2 { font-size: 19px; }
+    .section h2 .num { font-size: 22px; }
+    .today-title { font-size: 20px; }
+    .res .name { font-size: 14px; }
+    .res .meta { font-size: 12.5px; }
+    .booking-title { font-size: 15px; }
+    .booking-meta { font-size: 13.5px; }
+    .phone-num { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="postcard-header">
+    <img class="taxhawk-logo" src="taxhawk-logo.webp" alt="TaxHawk" />
+    <span class="presented-by">25th Anniversary Retreat</span>
+    <div class="eyebrow">The Gause Family</div>
+    <h1>FIJI&nbsp;'26</h1>
+    <div class="dates">JUNE 4 — JUNE 14</div>
+  </header>
+
+  <div class="today-card">
+    <div class="today-eyebrow" id="todayEyebrow">Loading…</div>
+    <h2 class="today-title" id="todayTitle">—</h2>
+    <div class="today-body" id="todayBody"></div>
+  </div>
+
+  <nav class="hero-tiles">
+    <a class="tile" href="Fiji_Itinerary.html">
+      <span class="icon">🌺</span>
+      <span class="label-wrap">
+        <span class="label">Day-by-Day Itinerary</span>
+        <span class="sub">Postcard cards, one per day</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tile" href="Fiji_Schedule.html">
+      <span class="icon">📅</span>
+      <span class="label-wrap">
+        <span class="label">Trip Schedule</span>
+        <span class="sub">Calendar grid with meals &amp; activities</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tile" href="Fiji_Packing_List.html">
+      <span class="icon">👜</span>
+      <span class="label-wrap">
+        <span class="label">Packing List</span>
+        <span class="sub">Interactive checklist</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+  </nav>
+
+  <!-- 01 Bookings & Pickups -->
+  <section class="section">
+    <h2><span class="num">01</span> Bookings &amp; Pickups</h2>
+
+    <div class="booking">
+      <div class="booking-header">
+        <span class="booking-title">🏝️ Malamala Beach Club</span>
+        <span class="booking-when">Mon · Jun 8</span>
+      </div>
+      <div class="booking-meta">
+        <strong>8 AM – 4 PM</strong> · lobby boarding morning of · lunch included.
+      </div>
+      <div class="booking-actions">
+        <a class="action-btn coral" href="https://malamalabeachclub.com/" target="_blank" rel="noopener">Malamala site</a>
+      </div>
+    </div>
+
+    <div class="booking">
+      <div class="booking-header">
+        <span class="booking-title">🛶 Sigatoka River Safari</span>
+        <span class="booking-when">Wed · Jun 10</span>
+      </div>
+      <div class="booking-meta">
+        <strong>8 AM – 3 PM</strong> · jet boat + village + Fijian lunch.<br>
+        <em>Shoulders covered, no hats. Sarongs provided on-site.</em>
+      </div>
+      <div class="booking-actions">
+        <a class="action-btn coral" href="https://www.sigatokariver.com/" target="_blank" rel="noopener">Sigatoka site</a>
+      </div>
+    </div>
+
+    <div class="booking">
+      <div class="booking-header">
+        <span class="booking-title">🤿 Whitetip Marine — 2-Tank Dive</span>
+        <span class="booking-when">Sun · Jun 7</span>
+      </div>
+      <div class="booking-meta">
+        <strong>Pickup 8:30 AM</strong> at the Sheraton foyer → Port Denarau Marina. Boat departs <strong>8:45 AM</strong>, back ~<strong>1:30 PM</strong>.<br>
+        All three divers · <code>FJ$450 pp</code> incl. gear, snacks &amp; water · pay on the day (cash, or card +4%).<br>
+        <em>Confirmed with Andrew. Sites run 10–18 m — within your 20 m cap.</em>
+      </div>
+      <div class="booking-actions">
+        <a class="action-btn coral" href="https://whitetipmarineadventures.com/certified-diver.html" target="_blank" rel="noopener">Whitetip site</a>
+        <a class="action-btn" href="tel:+6799994540">Call Andrew</a>
+      </div>
+    </div>
+
+    <div class="booking">
+      <div class="booking-header">
+        <span class="booking-title">🦈 Beqa Lagoon Shark Dive</span>
+        <span class="booking-when">Fri · Jun 12</span>
+      </div>
+      <div class="booking-meta">
+        <strong>5:45 AM pickup</strong> from the IHG (backup day Sat 6/13) · lunch in Pacific Harbor on own.<br>
+        All three divers · <code>$325 pp</code> · gear, Nitrox 32, breakfast box &amp; hotel round-trip included.<br>
+        <em>Apply scopolamine patches by ~2 AM. Bring cert cards + logbooks.</em>
+      </div>
+    </div>
+
+    <div class="booking">
+      <div class="booking-header">
+        <span class="booking-title">🛕 Nadi Afternoon Loop</span>
+        <span class="booking-when">Sat · Jun 6</span>
+      </div>
+      <div class="booking-meta">
+        Temple → Garden of the Sleeping Giant → Sabeto mud pools, then back to the Sheraton to freshen up for the Welcome Dinner.<br>
+        Private driver from the Sheraton concierge (~<code>FJD 200–300</code>) · whole family.<br>
+        <em>Temple: shoulders covered, shoes off inside. Mud pools: swimsuit + change of clothes + flip-flops.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Hotels -->
+  <section class="section">
+    <h2><span class="num">02</span> Hotels</h2>
+    <a class="res" href="https://www.marriott.com/en-us/hotels/nansi-sheraton-fiji-golf-and-beach-resort/" target="_blank" rel="noopener">
+      <span class="ic">🏨</span>
+      <span class="body">
+        <span class="name">Sheraton Fiji Golf &amp; Beach Resort</span>
+        <span class="meta">Denarau Island · Jun 6–9 (4 nights) · Tatavu: smart resort attire</span>
+      </span>
+    </a>
+    <a class="res" href="https://www.ihg.com/intercontinental/hotels/us/en/natadola/nanha/hoteldetail" target="_blank" rel="noopener">
+      <span class="ic">🌴</span>
+      <span class="body">
+        <span class="name">InterContinental Fiji Golf Resort &amp; Spa</span>
+        <span class="meta">Natadola Bay · Jun 9–14 (5 nights) · Cellar &amp; Barrel: no swimwear / thongs / bare feet</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- 03 People to Call -->
+  <section class="section">
+    <h2><span class="num">03</span> People to Call</h2>
+    <a class="phone-row" href="tel:+18014836444">
+      <span>
+        <span class="phone-who">Morris event support</span>
+        <span class="phone-when">8 AM – 5 PM Mountain · logistics, app</span>
+      </span>
+      <span class="phone-num">+1 801-483-6444</span>
+    </a>
+    <a class="phone-row" href="tel:+6798967584">
+      <span>
+        <span class="phone-who">Liti Vulaono (Discover Fiji)</span>
+        <span class="phone-when">Direct for independent bookings</span>
+      </span>
+      <span class="phone-num">+679 8967584</span>
+    </a>
+    <a class="phone-row" href="tel:+6799994377">
+      <span>
+        <span class="phone-who">Discover Fiji main</span>
+        <span class="phone-when">8 AM – 5 PM Fiji time</span>
+      </span>
+      <span class="phone-num">+679 9994377</span>
+    </a>
+    <a class="phone-row" href="tel:+6799994540">
+      <span>
+        <span class="phone-who">Andrew · Whitetip Marine</span>
+        <span class="phone-when">Sun 6/7 dive · pickup + day-of</span>
+      </span>
+      <span class="phone-num">+679 9994540</span>
+    </a>
+    <a class="phone-row" href="tel:+18013685576">
+      <span>
+        <span class="phone-who">Grandma Gause</span>
+        <span class="phone-when">Family back home · remember Fiji is +18 hrs</span>
+      </span>
+      <span class="phone-num">801-368-5576</span>
+    </a>
+    <a class="phone-row" href="tel:+18014209595">
+      <span>
+        <span class="phone-who">Nate Gause</span>
+        <span class="phone-when">Back home · emergency contact</span>
+      </span>
+      <span class="phone-num">801-420-9595</span>
+    </a>
+  </section>
+
+  <!-- 04 Official Trip -->
+  <section class="section">
+    <h2><span class="num">04</span> Official Trip</h2>
+    <a class="res" href="https://na.eventscloud.com/website/92740/" target="_blank" rel="noopener">
+      <span class="ic">📋</span>
+      <span class="body">
+        <span class="name">Morris / Aventri Trip Site</span>
+        <span class="meta">Authoritative agenda + FAQ · registration <code>93581489</code></span>
+      </span>
+    </a>
+    <a class="res" href="https://taxhawk1.sharepoint.com/sites/TH_FT/SitePages/Fiji%20-%202026.aspx" target="_blank" rel="noopener">
+      <span class="ic">🗂️</span>
+      <span class="body">
+        <span class="name">TaxHawk SharePoint Page</span>
+        <span class="meta">Internal Fiji 2026 page · Brooke / Shaun / Jed</span>
+      </span>
+    </a>
+    <a class="res" href="https://apps.apple.com/us/app/aventri-events/id1166925425" target="_blank" rel="noopener">
+      <span class="ic">📱</span>
+      <span class="body">
+        <span class="name">Aventri Events App (iOS)</span>
+        <span class="meta">Password <code>taxhawk26</code> · access code 466470 · username mgause@taxhawk.com</span>
+      </span>
+    </a>
+    <a class="res" href="https://play.google.com/store/apps/details?id=com.etouches.loopdevents" target="_blank" rel="noopener">
+      <span class="ic">📱</span>
+      <span class="body">
+        <span class="name">Aventri Events App (Android)</span>
+        <span class="meta">Same login as iOS</span>
+      </span>
+    </a>
+    <a class="res" href="https://www.fijiairways.com/en-us/manage-bookings/check-in" target="_blank" rel="noopener">
+      <span class="ic">✈️</span>
+      <span class="body">
+        <span class="name">Fiji Airways Online Check-In</span>
+        <span class="meta">Available 24 hrs before departure</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- 05 Practical -->
+  <section class="section">
+    <h2><span class="num">05</span> Practical</h2>
+    <a class="res" href="https://www.timeanddate.com/weather/fiji/nadi" target="_blank" rel="noopener">
+      <span class="ic">☀️</span>
+      <span class="body">
+        <span class="name">Nadi Weather</span>
+        <span class="meta">June dry season: 78–82 °F day · ~70 °F night</span>
+      </span>
+    </a>
+    <a class="res" href="https://www.timeanddate.com/worldclock/fiji/nadi" target="_blank" rel="noopener">
+      <span class="ic">🕐</span>
+      <span class="body">
+        <span class="name">Fiji Time (UTC+12)</span>
+        <span class="meta">18 hrs ahead of Mountain Time · no DST</span>
+      </span>
+    </a>
+    <a class="res" href="https://usa.visa.com/support/consumer/travel-support/exchange-rate-calculator.html" target="_blank" rel="noopener">
+      <span class="ic">💳</span>
+      <span class="body">
+        <span class="name">Visa Exchange Rate Calculator</span>
+        <span class="meta">Sanity-check FJD charges before they hit the statement · always pay in FJD, decline DCC</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- 06 Reference -->
+  <section class="section">
+    <h2><span class="num">06</span> Reference</h2>
+    <a class="res" href="https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Fiji.html" target="_blank" rel="noopener">
+      <span class="ic">🛂</span>
+      <span class="body">
+        <span class="name">Travel.State.Gov — Fiji</span>
+        <span class="meta">Entry &amp; passport requirements · passports valid through <strong>Dec 14, 2026</strong></span>
+      </span>
+    </a>
+    <a class="res" href="https://wwwnc.cdc.gov/travel/destinations/traveler/none/fiji" target="_blank" rel="noopener">
+      <span class="ic">🩺</span>
+      <span class="body">
+        <span class="name">CDC Travel — Fiji</span>
+        <span class="meta">No required vaccines · Tetanus / Hep A / Typhoid worth a chat with your doctor</span>
+      </span>
+    </a>
+    <a class="res" href="https://en.wikipedia.org/wiki/Fijian_language" target="_blank" rel="noopener">
+      <span class="ic">🗣️</span>
+      <span class="body">
+        <span class="name">Quick Fijian</span>
+        <span class="meta"><em>Bula</em> = hi / hello · <em>Vinaka</em> = thank you · <em>Vinaka vakalevu</em> = thanks a lot</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- 07 Back Home -->
+  <section class="section">
+    <h2><span class="num">07</span> Back Home</h2>
+    <a class="res" href="https://www.timeanddate.com/worldclock/usa/salt-lake-city" target="_blank" rel="noopener">
+      <span class="ic">🕐</span>
+      <span class="body">
+        <span class="name">Utah Time (Mountain)</span>
+        <span class="meta">18 hrs behind Fiji · subtract 18 hrs from local time to call home</span>
+      </span>
+    </a>
+    <a class="res" href="https://forecast.weather.gov/MapClick.php?lat=40.1294&amp;lon=-111.5783" target="_blank" rel="noopener">
+      <span class="ic">🏔️</span>
+      <span class="body">
+        <span class="name">Mapleton Weather</span>
+        <span class="meta">NWS forecast for home · what everyone's dealing with back there</span>
+      </span>
+    </a>
+  </section>
+
+  <footer>
+    Bula! See you in paradise <span class="heart">🌴</span>
+  </footer>
+
+</div>
+
+<script>
+  (function() {
+    const plans = {
+      '2026-06-04': {
+        eyebrow: 'Today · Departure',
+        title: 'Wheels up from SLC',
+        body: '<p>Check in at the SLC Gateway area <strong>3 hours early</strong> — hard-copy boarding passes only.</p><p>Charter departs <strong>9:50 PM</strong> ✈️ Goodbye, Utah!</p>'
+      },
+      '2026-06-05': {
+        eyebrow: 'Today · Sky day',
+        title: 'Crossing the date line',
+        body: '<p>In flight over the Pacific. <strong>Friday disappears</strong> as we cross the International Date Line.</p>'
+      },
+      '2026-06-06': {
+        eyebrow: 'Today · Bula, Fiji!',
+        title: 'Land, then the Nadi loop',
+        body: '<p>Land at NAN ~<strong>3:50 AM</strong>, clear customs, then bus to the <strong>Sheraton</strong>. Look for the <strong>Nadroga Stallions</strong> bus.</p><p>Afternoon: temple → Sleeping Giant gardens → Sabeto mud pools.</p><p>Evening: 🎉 <strong>Welcome Dinner, 6 PM</strong> — TaxHawk shirt + smart resort attire.</p>'
+      },
+      '2026-06-07': {
+        eyebrow: 'Today · Dive day',
+        title: 'Whitetip 2-tank dive',
+        body: '<p><strong>8:30 AM</strong> pickup at the Sheraton foyer → Port Denarau Marina. Boat out <strong>8:45 AM</strong>, back ~<strong>1:30 PM</strong>.</p><p>Bring cert cards. Afternoon free — lunch at Port Denarau.</p>'
+      },
+      '2026-06-08': {
+        eyebrow: 'Today · Beach club',
+        title: 'Malamala Beach Club',
+        body: '<p><strong>8 AM</strong> lobby boarding · <strong>8 AM – 4 PM</strong> · lunch included.</p><p>Water shoes + reef-safe sunscreen. TaxHawk-hosted 🌴</p>'
+      },
+      '2026-06-09': {
+        eyebrow: 'Today · Hotel hop',
+        title: 'Move to the InterContinental',
+        body: '<p>Check out of the Sheraton, <strong>1–1.5 hr bus</strong> to the IHG at Natadola Bay.</p><p>🍽️ <strong>Welcome Lunch</strong> during check-in. Settle in.</p>'
+      },
+      '2026-06-10': {
+        eyebrow: 'Today · River safari',
+        title: 'Sigatoka River Safari',
+        body: '<p><strong>8 AM – 3 PM</strong> · jet boats, village visit, kava &amp; Fijian lunch.</p><p>Shoulders covered, no hats. Sarongs provided. TaxHawk-hosted 🛶</p>'
+      },
+      '2026-06-11': {
+        eyebrow: 'Today · Free day',
+        title: 'At leisure at the IHG',
+        body: '<p>Spa, golf, snorkel, or beach. Reef Safari diving + Hydro Sports right on property.</p><p>Rest up — the shark dive is tomorrow at dawn.</p>'
+      },
+      '2026-06-12': {
+        eyebrow: 'Today · Shark dive',
+        title: 'Beqa Lagoon Shark Dive',
+        body: '<p><strong>5:45 AM</strong> pickup. Cert cards + logbook. Lunch in Pacific Harbor on own.</p><p>Back for the evening — Polynesian dancers at the lounge 6–7:30 PM.</p>'
+      },
+      '2026-06-13': {
+        eyebrow: 'Today · Last beach day',
+        title: 'One more day + Farewell Dinner',
+        body: '<p>Soak up the last full day in paradise.</p><p>Evening: 🎉 <strong>Farewell Dinner</strong> — smart resort attire.</p>'
+      },
+      '2026-06-14': {
+        eyebrow: 'Today · Vinaka, Fiji',
+        title: 'Heading home',
+        body: '<p>Late checkout · ballroom lunch · marina shopping stop.</p><p>Bus to NAN, then SLC-bound <strong>9 PM</strong> ✈️ Vinaka!</p>'
+      }
+    };
+
+    function fijiDateISO() {
+      const now = new Date();
+      const fiji = new Date(now.getTime() + 12 * 60 * 60 * 1000);
+      const y = fiji.getUTCFullYear();
+      const m = String(fiji.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(fiji.getUTCDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+
+    function daysBetween(aISO, bISO) {
+      const a = aISO.split('-').map(Number);
+      const b = bISO.split('-').map(Number);
+      const da = Date.UTC(a[0], a[1] - 1, a[2]);
+      const db = Date.UTC(b[0], b[1] - 1, b[2]);
+      return Math.round((db - da) / 86400000);
+    }
+
+    const today = fijiDateISO();
+    const eyebrowEl = document.getElementById('todayEyebrow');
+    const titleEl = document.getElementById('todayTitle');
+    const bodyEl = document.getElementById('todayBody');
+
+    if (plans[today]) {
+      eyebrowEl.textContent = plans[today].eyebrow;
+      titleEl.textContent = plans[today].title;
+      bodyEl.innerHTML = plans[today].body;
+    } else if (today < '2026-06-04') {
+      const days = daysBetween(today, '2026-06-04');
+      eyebrowEl.textContent = 'Counting down';
+      titleEl.textContent = days === 1 ? 'Tomorrow we leave' : days + ' days until takeoff';
+      bodyEl.innerHTML = '<p>Trip starts <strong>Thursday, June 4, 2026</strong>. SLC departure 9:50 PM.</p>';
+    } else {
+      eyebrowEl.textContent = 'After the trip';
+      titleEl.textContent = 'Welcome home';
+      bodyEl.innerHTML = '<p>Vinaka, Fiji 🌴 · This site stays up as a memory.</p>';
+    }
+  })();
+</script>
+
+</body>
+</html>

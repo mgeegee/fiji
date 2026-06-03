@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gause Family — Fiji '26 Schedule</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:ital,wght@0,500;0,700;1,500&display=swap');
+
+  :root {
+    --bg: #FAFAF7; --card: #FFFFFF; --ink: #1F2937; --ink-soft: #6B7280;
+    --line: #E5E7EB; --line-strong: #9CA3AF;
+    --teal: #0E7C90; --teal-soft: #E8F4F6;
+    --coral: #DC6B45; --coral-soft: #FBEEE7;
+    --gold: #C8941F; --gold-soft: #FAF1DA;
+    --palm: #2F6B41; --palm-soft: #E5F0E8;
+    --slate: #4B5563; --slate-soft: #F3F4F6;
+    --sky: #3B82B5; --sky-soft: #E8F0F7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 16px; font-size: 13px; line-height: 1.4; }
+  .container { max-width: 1400px; margin: 0 auto; }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+    color: var(--teal); text-decoration: none; padding: 6px 12px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; margin-bottom: 14px; letter-spacing: 0.3px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .back-link:hover, .back-link:active { background: var(--teal-soft); border-color: var(--teal); }
+
+  header { text-align: center; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  h1 { font-family: 'Spectral', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.5px; }
+  .subtitle { font-family: 'Spectral', Georgia, serif; font-style: italic; color: var(--ink-soft); font-size: 14px; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  table { width: 100%; border-collapse: collapse; min-width: 1100px; }
+  th { background: var(--ink); color: var(--card); padding: 10px 6px; text-align: center; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; border-right: 1px solid var(--slate); }
+  th:first-child { background: var(--card); color: var(--ink-soft); text-align: left; padding-left: 14px; width: 110px; border-right: 2px solid var(--ink); }
+  th .day-num { display: block; font-family: 'Spectral', Georgia, serif; font-style: italic; font-size: 10px; font-weight: 500; opacity: 0.7; text-transform: none; letter-spacing: 0; margin-bottom: 1px; }
+  th .day-name { display: block; font-size: 14px; font-weight: 700; letter-spacing: 0; }
+
+  td.row-label { background: var(--card); font-weight: 600; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); padding: 10px 14px; border-right: 2px solid var(--ink); width: 110px; vertical-align: middle; }
+  td { padding: 8px 7px; border: 1px solid var(--line); vertical-align: middle; text-align: center; background: var(--card); font-size: 12px; line-height: 1.35; min-height: 38px; }
+  td .cell-time { display: block; font-size: 10px; color: var(--ink-soft); margin-bottom: 1px; font-weight: 500; }
+  td .cell-main { font-weight: 500; }
+  td .cell-sub { display: block; font-size: 10.5px; color: var(--ink-soft); margin-top: 1px; font-style: italic; }
+
+  tr.sleeping td { background: #F8F5EE; font-weight: 600; color: var(--gold); font-size: 12px; border-bottom: 2px solid var(--ink); }
+  tr.meal td { background: #FCFAF5; }
+  tr.meal td.row-label { background: var(--card); }
+  tr.activity-row td { background: var(--card); }
+
+  .at-leisure { color: var(--ink-soft); font-style: italic; }
+  .free-time { color: var(--ink-soft); font-size: 11px; }
+
+  .a-taxhawk { background: var(--palm-soft) !important; color: var(--palm); font-weight: 600; border-left: 3px solid var(--palm) !important; }
+  .a-booked { background: var(--coral-soft) !important; color: var(--coral); font-weight: 600; border-left: 3px solid var(--coral) !important; }
+  .a-travel { background: var(--sky-soft) !important; color: var(--sky); font-weight: 600; border-left: 3px solid var(--sky) !important; }
+  .a-leisure { background: var(--slate-soft) !important; color: var(--slate); font-style: italic; }
+  .a-special { background: var(--gold-soft) !important; color: var(--gold); font-weight: 600; border-left: 3px solid var(--gold) !important; }
+
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font-size: 11.5px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.05); }
+  .legend-text { color: var(--ink-soft); }
+  .footnote { font-size: 11.5px; color: var(--ink-soft); margin-top: 12px; text-align: center; font-style: italic; }
+
+  @media print {
+    body { padding: 0; background: white; font-size: 10px; }
+    @page { size: landscape; margin: 0.4in; }
+    .table-wrap { box-shadow: none; border: 1px solid #999; overflow: visible; }
+    table { min-width: 0; }
+    th, td { padding: 5px 4px; }
+    .back-link { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <a class="back-link" href="index.html">← Trip Hub</a>
+
+  <header>
+    <h1>Gause Family · Fiji 2026 — Trip Schedule</h1>
+    <div class="subtitle">June 4 – June 14 · 11 days · 2 hotels · TaxHawk excursions + your own</div>
+  </header>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>&nbsp;</th>
+          <th><span class="day-num">Day 1</span><span class="day-name">Thu 6/4</span></th>
+          <th><span class="day-num">Day 2</span><span class="day-name">Fri 6/5</span></th>
+          <th><span class="day-num">Day 3</span><span class="day-name">Sat 6/6</span></th>
+          <th><span class="day-num">Day 4</span><span class="day-name">Sun 6/7</span></th>
+          <th><span class="day-num">Day 5</span><span class="day-name">Mon 6/8</span></th>
+          <th><span class="day-num">Day 6</span><span class="day-name">Tue 6/9</span></th>
+          <th><span class="day-num">Day 7</span><span class="day-name">Wed 6/10</span></th>
+          <th><span class="day-num">Day 8</span><span class="day-name">Thu 6/11</span></th>
+          <th><span class="day-num">Day 9</span><span class="day-name">Fri 6/12</span></th>
+          <th><span class="day-num">Day 10</span><span class="day-name">Sat 6/13</span></th>
+          <th><span class="day-num">Day 11</span><span class="day-name">Sun 6/14</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="sleeping">
+          <td class="row-label">Tonight</td>
+          <td>✈️ Plane</td>
+          <td>✈️ Plane</td>
+          <td>🏨 Sheraton</td>
+          <td>🏨 Sheraton</td>
+          <td>🏨 Sheraton</td>
+          <td>🌴 IHG</td>
+          <td>🌴 IHG</td>
+          <td>🌴 IHG</td>
+          <td>🌴 IHG</td>
+          <td>🌴 IHG</td>
+          <td>✈️ Plane home</td>
+        </tr>
+        <tr class="meal">
+          <td class="row-label">Breakfast</td>
+          <td>Home</td>
+          <td><span class="at-leisure">in flight</span></td>
+          <td>At Sheraton</td>
+          <td>At Sheraton</td>
+          <td>At Sheraton</td>
+          <td>At IHG</td>
+          <td>At IHG</td>
+          <td>At IHG</td>
+          <td>At IHG</td>
+          <td>At IHG</td>
+          <td>At IHG</td>
+        </tr>
+        <tr class="activity-row">
+          <td class="row-label">Morning</td>
+          <td>Pack &amp; relax</td>
+          <td><span class="at-leisure">in flight</span></td>
+          <td class="a-travel">Land NAN ~3:50 AM · bus to Sheraton</td>
+          <td class="a-booked" rowspan="3">🤿 Whitetip dive · 8:30 AM – 1:30 PM · cert cards</td>
+          <td class="a-taxhawk" rowspan="3">🏝️ Malamala · 8 AM – 4 PM · lunch incl.</td>
+          <td class="a-travel">🚐 Hotel transfer to IHG</td>
+          <td class="a-taxhawk" rowspan="3">🛶 Sigatoka · 8 AM – 3 PM · lunch incl.</td>
+          <td class="a-leisure">Free · Pool / beach</td>
+          <td class="a-booked" rowspan="3">🦈 Beqa shark dive · 5:45 AM – ~2 PM · cert cards</td>
+          <td class="a-leisure">Free · Pool / beach</td>
+          <td>Late checkout · Pack up</td>
+        </tr>
+        <tr class="meal">
+          <td class="row-label">Lunch</td>
+          <td>Home</td>
+          <td><span class="at-leisure">in flight</span></td>
+          <td><span class="at-leisure">at leisure</span></td>
+          <td class="a-taxhawk">🍽️ Welcome Lunch · IHG</td>
+          <td><span class="at-leisure">at leisure</span></td>
+          <td><span class="at-leisure">at leisure</span></td>
+          <td class="a-taxhawk">🍽️ In ballroom</td>
+        </tr>
+        <tr class="activity-row">
+          <td class="row-label">Afternoon</td>
+          <td>Final prep</td>
+          <td><span class="at-leisure">in flight</span></td>
+          <td class="a-booked">🛕 Nadi loop · temple · gardens · mud pools</td>
+          <td>Settle in at IHG</td>
+          <td class="a-leisure">Free · Pool / beach</td>
+          <td class="a-leisure">Free · Pool / beach</td>
+          <td class="a-travel">🚐 Transfer to NAN</td>
+        </tr>
+        <tr class="meal">
+          <td class="row-label">Dinner</td>
+          <td>Home</td>
+          <td><span class="at-leisure">in flight</span></td>
+          <td class="a-taxhawk">🎉 Welcome Dinner</td>
+          <td><span class="at-leisure">on own</span></td>
+          <td><span class="at-leisure">on own</span></td>
+          <td><span class="at-leisure">on own</span></td>
+          <td><span class="at-leisure">on own</span></td>
+          <td><span class="at-leisure">on own</span></td>
+          <td><span class="at-leisure">on own</span></td>
+          <td class="a-taxhawk">🎉 Farewell Dinner</td>
+          <td><span class="at-leisure">airport / plane</span></td>
+        </tr>
+        <tr class="activity-row">
+          <td class="row-label">Evening</td>
+          <td class="a-travel">✈️ Depart SLC 9:50 PM</td>
+          <td><span class="at-leisure">in flight</span></td>
+          <td class="a-leisure">Resort</td>
+          <td class="a-leisure">Resort</td>
+          <td class="a-leisure">Resort</td>
+          <td class="a-leisure">Resort</td>
+          <td class="a-leisure">Resort</td>
+          <td class="a-leisure">Resort</td>
+          <td class="a-special">🪘 Polynesian dancers 6–7:30 PM</td>
+          <td class="a-leisure">Resort</td>
+          <td class="a-travel">✈️ Depart NAN 9 PM</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-swatch" style="background:#E5F0E8; border-left:3px solid #2F6B41;"></span><span class="legend-text">TaxHawk-hosted (covered)</span></div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#FBEEE7; border-left:3px solid #DC6B45;"></span><span class="legend-text">Booked excursion</span></div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#E8F0F7; border-left:3px solid #3B82B5;"></span><span class="legend-text">Travel / transfer</span></div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#F3F4F6;"></span><span class="legend-text">Free / at leisure</span></div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#F8F5EE;"></span><span class="legend-text">Tonight's bed</span></div>
+  </div>
+
+  <p class="footnote">
+    Breakfast at the resort is included by TaxHawk every day · Tonight's bed shows where we sleep at the end of each day · Dinners on own = pick a restaurant!
+  </p>
+
+</div>
+
+</body>
+</html>
